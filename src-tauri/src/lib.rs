@@ -102,12 +102,11 @@ pub fn run() {
         .build(tauri::generate_context!())
         .expect("error while building ntfy-desktop");
 
-    app.run(|handle, event| match event {
-        RunEvent::ExitRequested { .. } => {
+    app.run(|handle, event| {
+        if let RunEvent::ExitRequested { .. } = event {
             let st = handle.state::<AppState>();
             st.shutting_down.store(true, Ordering::SeqCst);
             service::stop_polling(handle);
         }
-        _ => {}
     });
 }
