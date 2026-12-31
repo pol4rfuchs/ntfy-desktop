@@ -156,7 +156,6 @@ jobs:
                 include:
                     - { label: windows-x64,      os: windows-latest, args: '' }
                     - { label: linux-amd64,      os: ubuntu-22.04,   args: '' }
-                    - { label: macos-universal,  os: macos-latest,   args: '--target universal-apple-darwin' }
         runs-on: ${{ matrix.os }}
         timeout-minutes: 45
         env:
@@ -178,7 +177,6 @@ jobs:
             - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
               with:
                   toolchain: stable
-                  targets: ${{ matrix.os == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
             - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
               with:
                   workspaces: src-tauri
@@ -200,14 +198,13 @@ jobs:
 
                   mkdir -p dist
                   find src-tauri/target -type d -path '*release/bundle' | while read -r B; do
-                      find "$B" -type f \( -name '*-setup.exe' -o -name '*.msi' -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.dmg' \) | while read -r F; do
+                      find "$B" -type f \( -name '*-setup.exe' -o -name '*.msi' -o -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' \) | while read -r F; do
                           case "$F" in
                               *-setup.exe) EXT="-setup.exe" ;;
                               *.msi)       EXT=".msi" ;;
                               *.deb)       EXT=".deb" ;;
                               *.rpm)       EXT=".rpm" ;;
                               *.AppImage)  EXT=".AppImage" ;;
-                              *.dmg)       EXT=".dmg" ;;
                           esac
                           cp "$F" "dist/${BASE}${EXT}"
                           echo "✅ dist/${BASE}${EXT}"

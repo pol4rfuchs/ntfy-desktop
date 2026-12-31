@@ -3,7 +3,7 @@
 # #
 #   Ntfy Desktop build script (Tauri / Rust)
 #
-#   builds the installers for the operating system this script runs on.
+#   builds Linux installers; use build.bat for Windows.
 #   Tauri cannot cross-compile desktop bundles; run it on every target OS
 #   (or use the "Build Tauri" GitHub workflow).
 #
@@ -16,6 +16,11 @@
 # #
 
 set -euo pipefail
+
+if [[ "$(uname -s)" != "Linux" ]]; then
+    echo "[ERROR] This script supports Linux only. Use build.bat on Windows."
+    exit 1
+fi
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${script_dir}/src-tauri"

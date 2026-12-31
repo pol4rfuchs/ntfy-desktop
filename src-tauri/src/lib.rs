@@ -1,5 +1,8 @@
 //! Ntfy Desktop — Tauri / Rust port of the Electron client.
 
+#[cfg(not(any(target_os = "windows", target_os = "linux")))]
+compile_error!("Ntfy Desktop supports Windows and Linux only.");
+
 mod commands;
 mod datefmt;
 mod menu;
@@ -99,14 +102,11 @@ pub fn run() {
         .build(tauri::generate_context!())
         .expect("error while building ntfy-desktop");
 
-    app.run(|handle, event| match event {
-        RunEvent::ExitRequested { .. } => {
+    app.run(|handle, event| {
+        if let RunEvent::ExitRequested { .. } = event {
             let st = handle.state::<AppState>();
             st.shutting_down.store(true, Ordering::SeqCst);
             service::stop_polling(handle);
         }
-        #[cfg(target_os = "macos")]
-        RunEvent::Reopen { .. } => windows::show_main(handle),
-        _ => {}
     });
 }

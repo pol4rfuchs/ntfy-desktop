@@ -14,8 +14,8 @@
     "targets": "all",
     "category": "Utility",
     "shortDescription": "Ntfy.sh desktop client",
-    "longDescription": "Ntfy.sh desktop client for Windows, Linux, and MacOS with push notifications. Supports official ntfy.sh website and self-hosted instances.",
+    "longDescription": "Ntfy.sh desktop client for Windows and Linux with push notifications. Supports official ntfy.sh website and self-hosted instances.",
     "copyright": "GPLv3",
-    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"]
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"]
   }
 }

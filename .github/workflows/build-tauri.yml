@@ -56,7 +56,6 @@ jobs:
                 include:
                     - { label: Linux,   os: ubuntu-22.04,  args: '' }
                     - { label: Windows, os: windows-latest, args: '' }
-                    - { label: macOS,   os: macos-latest,  args: '--target universal-apple-darwin' }
         runs-on: ${{ matrix.os }}
         timeout-minutes: 45
         steps:
@@ -73,7 +72,6 @@ jobs:
             - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
               with:
                   toolchain: stable
-                  targets: ${{ matrix.os == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
             - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
               with:
                   workspaces: src-tauri
@@ -90,6 +88,5 @@ jobs:
                   name: tauri-${{ matrix.label }}
                   path: |
                       src-tauri/target/release/bundle/**/*
-                      src-tauri/target/universal-apple-darwin/release/bundle/**/*
                   if-no-files-found: error
                   retention-days: 7
