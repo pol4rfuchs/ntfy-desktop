@@ -1,10 +1,10 @@
 <div align="center">
-<h6>Ntfy.sh desktop client for Windows, Linux, and MacOSX</h6>
+<h6>Ntfy.sh desktop client for Windows and Linux</h6>
 <h1>♾️ ntfy-desktop ♾️</h1>
 
 <br />
 
-<p>A ntfy.sh desktop client built with Tauri (Rust) which supports Windows, Linux, and MacOSX. This client rests in your taskbar tray and allows you to receive push notifications to your desktop without requiring you to leave your browser open.</p>
+<p>A ntfy.sh desktop client built with Tauri (Rust) which supports Windows and Linux. This client rests in your taskbar tray and allows you to receive push notifications to your desktop without requiring you to leave your browser open.</p>
 
 <p float="left">
   <img style="padding-right:15px;" src="https://github.com/user-attachments/assets/b6a34bc3-dbbf-4249-b3d2-d113a21cca66" width="300" />
@@ -63,7 +63,6 @@
   - [Check a Download](#check-a-download)
     - [Windows](#windows)
     - [Linux](#linux)
-    - [MacOS](#macos)
   - [First Start Warnings](#first-start-warnings)
 - [Dependencies](#dependencies)
 - [Contributors ✨](#contributors-)
@@ -119,7 +118,7 @@ To install Ntfy on your system, visit the following links:
 - Taskbar unread message count / count
   - Where the platform has no badge API, the count is shown in the tray tooltip
 - Notifications show the ntfy message title when a message has one
-- API token is stored in the system keychain (Windows Credential Manager, macOS Keychain, Secret Service on Linux)
+- API token is stored in the system keychain (Windows Credential Manager and Secret Service on Linux)
 - Includes [command-line arguments](#cli-arguments)
 
 <br />
@@ -153,7 +152,7 @@ You can set the polling rate lower without any limitations or rate limits:
 
 ## Architecture Outline
 
-The official releases are built for **Windows x64** (installer `.exe` and `.msi`), **Linux amd64** (`.deb`, `.rpm`, `.AppImage`) and **macOS universal** (`.dmg`, Intel and Apple Silicon). Other architectures can be built from source on a machine of that architecture. The table below lists common architectures for reference:
+The official releases are built for **Windows x64** (installer `.exe` and `.msi`) and **Linux amd64** (`.deb`, `.rpm`, `.AppImage`). macOS support has been discontinued; historical releases remain available. Other Windows and Linux architectures can be built from source on a machine of that architecture, where dependencies are available. The table below lists common architectures for reference:
 
 <br />
 
@@ -161,7 +160,7 @@ The official releases are built for **Windows x64** (installer `.exe` and `.msi`
 | ------------ | ---- | -------------------------------------------------------------- |
 | **ARMv7l**   | 32   | Raspberry Pi 2 & 3 (32-bit), Nexus 7, PS Vita (ARM Cortex-A9)  |
 | **ARMv6l**   | 32   | Raspberry Pi 1, Pi Zero, iPhone 3G                             |
-| **ARM64**    | 64   | Apple M1/M2/M3 Macs, Raspberry Pi 4 (64-bit OS), iPhone 5s+    |
+| **ARM64**    | 64   | Raspberry Pi 4 (64-bit OS), other ARM64 devices    |
 | **AMD64**    | 64   | Modern PCs, PS5, Xbox Series X, Steam Deck                     |
 | **I386**     | 32   | 386-era PCs, Windows 95 machines, Compaq Deskpro, old netbooks |
 | **IA32**     | 32   | Same as i386; Intel Atom netbooks, Pentium 4 PCs               |
@@ -243,9 +242,6 @@ If using the pre-built binaries, pass arguments by opening your terminal / comma
 
 # Linux
 ntfy-desktop --hidden --hotkeys
-
-# MacOS
-"/Applications/Ntfy Desktop.app/Contents/MacOS/ntfy-desktop" --hidden --hotkeys
 ```
 
 <br />
@@ -267,7 +263,6 @@ Ntfy Desktop is built with [Tauri 2](https://tauri.app) (Rust). The settings fil
 | **All** | [Rust](https://rustup.rs) (stable) |
 | **Windows** | "Desktop development with C++" from the Visual Studio Build Tools; WebView2 (preinstalled on Windows 11) |
 | **Linux** | `sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev libdbus-1-dev pkg-config` |
-| **macOS** | Xcode command line tools: `xcode-select --install` |
 
 <br />
 
@@ -277,7 +272,7 @@ Ntfy Desktop is built with [Tauri 2](https://tauri.app) (Rust). The settings fil
 git clone https://github.com/pol4rfuchs/ntfy-desktop.git
 cd ntfy-desktop
 
-# Linux / macOS
+# Linux
 ./build.sh
 
 # Windows (PowerShell or Command Prompt)
@@ -301,7 +296,7 @@ cargo run
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `Build Tauri (Rust)` | manual, or a pull request touching `src-tauri/` or `ui/` | runs Rust tests and Clippy, builds installers for Windows, Linux and macOS and attaches them to the run as artifacts |
+| `Build Tauri (Rust)` | manual, or a pull request touching `src-tauri/` or `ui/` | runs Rust tests and Clippy, builds installers for Windows and Linux and attaches them to the run as artifacts |
 | `Build & Release` | manual | raises the version (input `BUMP`, default `auto`), commits it to `main`, builds the installers and publishes a GitHub release with checksums. See [Releasing](#releasing) |
 
 <br />
@@ -351,7 +346,7 @@ They run automatically in the `Build Tauri (Rust)` workflow.
 
 # Verify Downloads
 
-Every release contains the files `SHA256SUMS.txt` and `SHA1SUMS.txt`. They list the checksum of every installer of that release, so you can check that a download is complete and was not changed. The installers themselves are **not code-signed**: Windows SmartScreen and macOS Gatekeeper show a warning on first start (see below).
+Every release contains the files `SHA256SUMS.txt` and `SHA1SUMS.txt`. They list the checksum of every installer of that release, so you can check that a download is complete and was not changed. The installers themselves are **not code-signed**: Windows SmartScreen may show a warning on first start (see below).
 
 <br />
 
@@ -384,20 +379,9 @@ Expected output: `ntfy-desktop-2.2.3-linux-amd64.deb: OK`. Any `FAILED` means th
 
 <br />
 
-### macOS
-
-```shell
-# print the checksum and compare it with the line in SHA256SUMS.txt
-shasum -a 256 ntfy-desktop-2.2.3-macos-universal.dmg
-grep macos-universal SHA256SUMS.txt
-```
-
-<br />
-
 ## First Start Warnings
 
 - **Windows:** SmartScreen shows "Windows protected your PC". Click **More info**, then **Run anyway**.
-- **macOS:** the app is not notarized. Right-click the app, choose **Open**, and confirm.
 - **Linux:** make the AppImage executable first: `chmod +x ntfy-desktop-*.AppImage`.
 
 <br />

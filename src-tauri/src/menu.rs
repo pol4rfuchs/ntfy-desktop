@@ -54,7 +54,7 @@ pub fn build_main_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
         .item(&item(
             "view:fullscreen",
             "Toggle Full Screen",
-            Some(if cfg!(target_os = "macos") { "Ctrl+Cmd+F" } else { "F11" }),
+            Some("F11"),
         )?);
     if hotkeys {
         view = view
@@ -68,7 +68,7 @@ pub fn build_main_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
         view = view.separator().item(&item(
             "view:devtools",
             "Toggle Dev Tools",
-            Some(if cfg!(target_os = "macos") { "Alt+Cmd+I" } else { "CmdOrCtrl+Shift+I" }),
+            Some("CmdOrCtrl+Shift+I"),
         )?);
     }
     let view = view.build()?;

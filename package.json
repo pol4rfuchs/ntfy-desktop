@@ -1,7 +1,7 @@
 {
     "name": "ntfy-desktop",
     "title": "Ntfy Desktop",
-    "description": "Ntfy.sh desktop client for Windows, Linux, and MacOS with push notifications. Supports official ntfy.sh website and self-hosted instances.",
+    "description": "Ntfy.sh desktop client for Windows and Linux with push notifications. Supports official ntfy.sh website and self-hosted instances.",
     "author": "Aetherinox",
     "homepage": "https://github.com/aetherinox/ntfy-desktop",
     "license": "GPLv3",

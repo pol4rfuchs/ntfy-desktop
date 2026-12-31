@@ -5,7 +5,7 @@ Same features: tray icon, menu, polling of ntfy topics, native notifications, un
 badge, single instance, the CLI switches (`--hidden --devtools --terminate --hotkeys --env`).
 
 Settings are read from / written to the same `prefs.json` as the Electron version
-(`~/.config/ntfy-desktop`, `%APPDATA%\ntfy-desktop`, `~/Library/Application Support/ntfy-desktop`),
+(`~/.config/ntfy-desktop`, `%APPDATA%\ntfy-desktop`),
 so existing settings carry over. **The API token has to be entered once again**: the Electron
 build encrypted it with a key only Electron can use. It is now stored in the OS keychain
 (falls back to `prefs.json` when no keychain is available).
@@ -24,7 +24,7 @@ cargo run                      # dev run
 cargo test                     # unit tests
 cargo install tauri-cli --version "^2" --locked
 cargo tauri build              # installers in target/release/bundle
-# or from the repository root: ./build.sh (Linux/macOS) / build.bat (Windows)
+# or from the repository root: ./build.sh (Linux) / build.bat (Windows)
 ```
 
 ## Layout
@@ -42,7 +42,7 @@ cargo tauri build              # installers in target/release/bundle
 ## Known differences to the former Electron version
 
 * Notifications show the ntfy message title when the message has one (`<title>`, then message, topic and date).
-* Clicking a notification opens the instance only on Linux; Windows/macOS toasts via `notify-rust` have no click callback.
+* Clicking a notification opens the instance on Linux and Windows.
 * `allowRunningInsecureContent` has no equivalent: an HTTPS page talking to a plain-HTTP endpoint may be blocked by the system webview.
 * The five settings prompts are one local settings window opened at the matching section.
 * The badge uses the platform badge API where it exists, plus the tray tooltip (`Ntfy Desktop (3 new)`).

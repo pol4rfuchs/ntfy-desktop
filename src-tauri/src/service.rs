@@ -104,13 +104,13 @@ pub fn reset_badge(app: &AppHandle) {
 // ------------------------------------------------------------ notifications
 
 /// Show a desktop notification. Clicking it brings the app window to the front
-/// (Windows and Linux; macOS notifications have no click callback here).
+/// on Windows and Linux.
 pub fn send_notification(app: &AppHandle, title: String, body: String, persistent: bool) {
     let app = app.clone();
     #[cfg(windows)]
     toast_worker::send(toast_worker::Request { app, title, body, persistent });
     // the platform APIs can block (D-Bus), keep them off the async runtime
-    #[cfg(not(windows))]
+    #[cfg(target_os = "linux")]
     std::thread::spawn(move || notify_platform(app, title, body, persistent));
 }
 
@@ -180,7 +180,7 @@ mod toast_worker {
     }
 }
 
-#[cfg(all(unix, not(target_os = "macos")))]
+#[cfg(target_os = "linux")]
 fn notify_platform(app: AppHandle, title: String, body: String, persistent: bool) {
     let mut n = notify_rust::Notification::new();
     n.summary(&title).body(&body).appname("Ntfy Desktop");
@@ -198,20 +198,6 @@ fn notify_platform(app: AppHandle, title: String, body: String, persistent: bool
                 }
             });
         }
-        Err(e) => tracing::error!("failed to show notification: {e}"),
-    }
-}
-
-#[cfg(target_os = "macos")]
-fn notify_platform(_app: AppHandle, title: String, body: String, persistent: bool) {
-    let _ = notify_rust::set_application("com.ntfydesktop.id");
-    let mut n = notify_rust::Notification::new();
-    n.summary(&title).body(&body).appname("Ntfy Desktop").sound_name("Pop");
-    if persistent {
-        n.timeout(notify_rust::Timeout::Never);
-    }
-    match n.show() {
-        Ok(_) => tracing::info!("[notify] notification shown: {title}"),
         Err(e) => tracing::error!("failed to show notification: {e}"),
     }
 }
