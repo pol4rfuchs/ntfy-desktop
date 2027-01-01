@@ -16,6 +16,9 @@ on:
             - 'ui/**'
             - '.github/workflows/build-tauri.yml'
 
+permissions:
+    contents: read
+
 jobs:
 
     test:
