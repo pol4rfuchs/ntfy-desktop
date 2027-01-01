@@ -6,7 +6,7 @@ authors = ["pol4rfuchs"]
 license = "GPL-3.0-or-later"
 repository = "https://github.com/pol4rfuchs/ntfy-desktop"
 edition = "2021"
-rust-version = "1.77"
+rust-version = "1.97"
 
 [lib]
 name = "ntfy_desktop_lib"
